@@ -1,0 +1,25 @@
+{
+  "triage": {
+    "category": "policy_question",
+    "language": "et",
+    "confidence": 0.94,
+    "summary": "Coverage question: is a bicycle stolen from a locked basement storage covered by home policy?",
+    "fields": {
+      "customer_name": "Maie Katse",
+      "policy_number": "DEMO-HO-207719",
+      "insurance_type": "home",
+      "incident_date": null,
+      "incident_description": null,
+      "claimed_amount": null,
+      "currency": null,
+      "renewal_date": null
+    },
+    "missing_information": [],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "et",
+    "subject": "Re: Küsimus kodukindlustuse kohta",
+    "body": "Tere, Maie!\n\nTäname küsimuse eest. Kontrollime poliisi DEMO-HO-207719 tingimusi ja vajadusel täpsustame kindlustusandjaga, kas jalgratta vargus kortermaja lukustatud keldriboksist on kaetud.\n\nSaadame teile vastuse koos viitega konkreetsele tingimuste punktile.\n\nLugupidamisega\nKlienditeeninduse meeskond\n"
+  }
+}

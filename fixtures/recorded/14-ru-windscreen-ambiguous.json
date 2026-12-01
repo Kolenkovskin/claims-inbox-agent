@@ -1,0 +1,27 @@
+{
+  "triage": {
+    "category": "claim",
+    "language": "ru",
+    "confidence": 0.58,
+    "summary": "Windscreen cracked by a stone; asks if covered and when the motor own-damage policy ends (claim or question).",
+    "fields": {
+      "customer_name": "Анна Демо",
+      "policy_number": null,
+      "insurance_type": "motor",
+      "incident_date": null,
+      "incident_description": "Stone chip on the road cracked the windscreen.",
+      "claimed_amount": null,
+      "currency": null,
+      "renewal_date": null
+    },
+    "missing_information": [
+      "photo of the windscreen"
+    ],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "ru",
+    "subject": "Re: стекло и срок страховки",
+    "body": "Здравствуйте, Анна!\n\nСпасибо за сообщение. Чтобы проверить, покрывает ли ваше каско замену или ремонт стекла, и уточнить срок действия полиса, пришлите, пожалуйста:\n- номер полиса или регистрационный номер автомобиля;\n- дату, когда это произошло;\n- фото трещины.\n\nПосле проверки мы сообщим, как действовать дальше.\n\nС уважением,\nКоманда обслуживания клиентов\n"
+  }
+}

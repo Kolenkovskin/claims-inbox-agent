@@ -1,0 +1,25 @@
+{
+  "triage": {
+    "category": "renewal",
+    "language": "en",
+    "confidence": 0.97,
+    "summary": "Renewal request: motor third-party policy ends 2026-12-31, customer wants next year's offer.",
+    "fields": {
+      "customer_name": "Alex Example",
+      "policy_number": "DEMO-MT-551020",
+      "insurance_type": "motor_third_party",
+      "incident_date": null,
+      "incident_description": null,
+      "claimed_amount": null,
+      "currency": null,
+      "renewal_date": "2026-12-31"
+    },
+    "missing_information": [],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "en",
+    "subject": "Re: Renewal of my car insurance",
+    "body": "Dear Alex,\n\nThank you for your message. We will request renewal offers for policy DEMO-MT-551020 from our partner insurers and send you a comparison before the policy ends on 31.12.2026.\n\nIf anything about the car or its use changes in the meantime, please let us know.\n\nKind regards,\nCustomer Service Team\n"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "triage": {
+    "category": "claim",
+    "language": "et",
+    "confidence": 0.96,
+    "summary": "Motor own-damage claim: parked car hit by an unknown driver on 2026-11-24, estimate 1,850 EUR.",
+    "fields": {
+      "customer_name": "Kaarel Näidis",
+      "policy_number": "DEMO-KA-104233",
+      "insurance_type": "motor",
+      "incident_date": "2026-11-24",
+      "incident_description": "Parked car's rear bumper was hit by an unknown vehicle that left the scene; reported to police.",
+      "claimed_amount": 1850,
+      "currency": "EUR",
+      "renewal_date": null
+    },
+    "missing_information": [
+      "photos of the damage",
+      "police report reference number",
+      "repair shop estimate as a document"
+    ],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "et",
+    "subject": "Re: Kahjuteade – auto kahjustus parklas",
+    "body": "Tere, Kaarel!\n\nTäname, et teatasite kahjust. Registreerisime teate kaskopoliisi DEMO-KA-104233 alusel (sündmus 24.11.2026).\n\nKahjujuhtumi menetlemiseks palume saata:\n- fotod auto kahjustustest;\n- politseiteate viitenumber;\n- töökoja kahjuhinnang dokumendina.\n\nKui dokumendid on olemas, edastame kahjuteate kindlustusandjale, kes teeb hüvitise kohta otsuse. Anname teile menetluse käigust teada.\n\nLugupidamisega\nKlienditeeninduse meeskond\n"
+  }
+}

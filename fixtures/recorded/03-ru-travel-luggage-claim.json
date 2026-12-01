@@ -1,0 +1,29 @@
+{
+  "triage": {
+    "category": "claim",
+    "language": "ru",
+    "confidence": 0.93,
+    "summary": "Travel claim: checked luggage lost on a flight on 2026-11-15, contents about 640 EUR; policy number unknown.",
+    "fields": {
+      "customer_name": "Иван Примеров",
+      "policy_number": null,
+      "insurance_type": "travel",
+      "incident_date": "2026-11-15",
+      "incident_description": "Checked suitcase did not arrive on a flight from Tallinn to Barcelona and has not been found.",
+      "claimed_amount": 640,
+      "currency": "EUR",
+      "renewal_date": null
+    },
+    "missing_information": [
+      "airline property irregularity report (PIR)",
+      "boarding pass or ticket",
+      "list of lost items, with receipts if available"
+    ],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "ru",
+    "subject": "Re: Не пришёл багаж",
+    "body": "Здравствуйте, Иван!\n\nСпасибо за сообщение. Очень жаль, что багаж до сих пор не найден.\n\nЧтобы подготовить заявление о страховом случае, пожалуйста, пришлите:\n- номер полиса (если его нет под рукой — дату оформления и адрес электронной почты, на который пришёл полис);\n- акт о неприбытии багажа от авиакомпании (PIR);\n- посадочный талон или билет;\n- список пропавших вещей, по возможности с чеками.\n\nПосле получения документов мы передадим заявление страховщику, который примет решение о возмещении. Мы будем держать вас в курсе.\n\nС уважением,\nКоманда обслуживания клиентов\n"
+  }
+}

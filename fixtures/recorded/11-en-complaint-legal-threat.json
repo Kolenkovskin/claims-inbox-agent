@@ -1,0 +1,29 @@
+{
+  "triage": {
+    "category": "complaint",
+    "language": "en",
+    "confidence": 0.95,
+    "summary": "Formal complaint: storm claim reported 2026-10-02 still undecided; threatens lawyer and regulator.",
+    "fields": {
+      "customer_name": "Casey Test",
+      "policy_number": "DEMO-HO-145508",
+      "insurance_type": "home",
+      "incident_date": null,
+      "incident_description": "Storm damage claim reported on 2026-10-02, no decision yet.",
+      "claimed_amount": null,
+      "currency": null,
+      "renewal_date": null
+    },
+    "missing_information": [
+      "insurer's claim reference number"
+    ],
+    "risk_flags": [
+      "legal_threat"
+    ]
+  },
+  "draft": {
+    "language": "en",
+    "subject": "Re: Formal complaint - claim still not decided",
+    "body": "Dear Casey,\n\nThank you for your message, and we apologise that you have been waiting without an answer. We have registered it as a formal complaint.\n\nA senior colleague is now reviewing the status of your storm damage claim under policy DEMO-HO-145508 with the insurer and will contact you directly. If you have the insurer's claim reference number, please send it to us so we can follow up faster.\n\nKind regards,\nCustomer Service Team\n"
+  }
+}

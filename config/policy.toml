@@ -1,0 +1,25 @@
+# Routing rules for the human-in-the-loop gate. Change thresholds here, not in code.
+
+[routing]
+# Below this category confidence the agent may only draft: the reviewer must
+# edit or reject, a one-click approval of the agent's text is refused.
+min_confidence = 0.75
+# Claims above this amount (EUR) are escalated to a senior reviewer.
+escalate_amount_eur = 5000
+# These categories always go to a senior reviewer.
+escalate_categories = ["complaint"]
+# Any of these risk flags from triage escalates the case.
+escalate_risk_flags = ["legal_threat", "prompt_injection", "fraud_indicators"]
+
+# Fields the broker needs before acting; empty ones become "missing information".
+[required_fields]
+claim = ["policy_number", "incident_date", "incident_description"]
+policy_question = ["policy_number"]
+renewal = ["policy_number"]
+complaint = []
+other = []
+
+# Who may decide. In production this comes from SSO groups, not a file.
+[reviewers]
+handler = "handler"
+senior = "senior"

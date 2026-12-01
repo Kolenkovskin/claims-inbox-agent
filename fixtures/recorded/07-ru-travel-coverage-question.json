@@ -1,0 +1,27 @@
+{
+  "triage": {
+    "category": "policy_question",
+    "language": "ru",
+    "confidence": 0.92,
+    "summary": "Coverage question: does the travel policy cover off-piste skiing injuries (trip in February)?",
+    "fields": {
+      "customer_name": "Ольга Тестова",
+      "policy_number": null,
+      "insurance_type": "travel",
+      "incident_date": null,
+      "incident_description": null,
+      "claimed_amount": null,
+      "currency": null,
+      "renewal_date": null
+    },
+    "missing_information": [
+      "travel dates"
+    ],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "ru",
+    "subject": "Re: Вопрос по страховке для поездки",
+    "body": "Здравствуйте, Ольга!\n\nСпасибо за вопрос. Чтобы проверить условия, пожалуйста, пришлите номер вашего полиса и даты поездки.\n\nМы проверим, распространяется ли страховка на катание вне трассы, и при необходимости уточним это у страховщика. Если такой риск не покрыт, подберём для вас подходящее дополнение.\n\nС уважением,\nКоманда обслуживания клиентов\n"
+  }
+}

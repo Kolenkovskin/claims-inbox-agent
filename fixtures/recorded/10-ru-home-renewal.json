@@ -1,0 +1,25 @@
+{
+  "triage": {
+    "category": "renewal",
+    "language": "ru",
+    "confidence": 0.95,
+    "summary": "Renewal: home policy ends 2027-01-15, same terms, asks about paying in instalments.",
+    "fields": {
+      "customer_name": "Павел Образцов",
+      "policy_number": "DEMO-HO-266310",
+      "insurance_type": "home",
+      "incident_date": null,
+      "incident_description": null,
+      "claimed_amount": null,
+      "currency": null,
+      "renewal_date": "2027-01-15"
+    },
+    "missing_information": [],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "ru",
+    "subject": "Re: Продление страховки квартиры",
+    "body": "Здравствуйте, Павел!\n\nСпасибо за обращение. Мы подготовим предложение о продлении полиса DEMO-HO-266310 на прежних условиях и уточним у страховщика, возможна ли оплата частями.\n\nПредложение пришлём до окончания действия полиса 15.01.2027.\n\nС уважением,\nКоманда обслуживания клиентов\n"
+  }
+}

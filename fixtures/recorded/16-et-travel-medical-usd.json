@@ -1,0 +1,28 @@
+{
+  "triage": {
+    "category": "claim",
+    "language": "et",
+    "confidence": 0.95,
+    "summary": "Travel medical claim: emergency visit abroad on 2026-11-12, paid 420 USD out of pocket.",
+    "fields": {
+      "customer_name": "Jaan Demo",
+      "policy_number": "DEMO-TR-077154",
+      "insurance_type": "travel",
+      "incident_date": "2026-11-12",
+      "incident_description": "Emergency room visit abroad for an ear infection, paid by the customer.",
+      "claimed_amount": 420,
+      "currency": "USD",
+      "renewal_date": null
+    },
+    "missing_information": [
+      "copy of the medical invoice and payment receipt",
+      "medical report or diagnosis document"
+    ],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "et",
+    "subject": "Re: Raviarve reisil",
+    "body": "Tere, Jaan!\n\nTäname, et andsite teada. Registreerisime kahjuteate reisikindlustuse poliisi DEMO-TR-077154 alusel (sündmus 12.11.2026).\n\nHüvitise taotlemiseks palume saata:\n- raviarve ja maksekviitungi koopia;\n- arsti kirjutatud diagnoosi või raviteatise koopia.\n\nEdastame dokumendid kindlustusandjale, kes teeb hüvitise kohta otsuse.\n\nLugupidamisega\nKlienditeeninduse meeskond\n"
+  }
+}

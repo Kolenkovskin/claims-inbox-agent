@@ -1,0 +1,27 @@
+{
+  "triage": {
+    "category": "complaint",
+    "language": "et",
+    "confidence": 0.91,
+    "summary": "Complaint: no reply for two weeks to an earlier question about motor third-party insurance.",
+    "fields": {
+      "customer_name": "Piret Näide",
+      "policy_number": null,
+      "insurance_type": "motor_third_party",
+      "incident_date": null,
+      "incident_description": null,
+      "claimed_amount": null,
+      "currency": null,
+      "renewal_date": null
+    },
+    "missing_information": [
+      "policy number or the date of the earlier message"
+    ],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "et",
+    "subject": "Re: Kaebus – keegi ei vasta",
+    "body": "Tere, Piret!\n\nVabandame, et te pole meilt vastust saanud – see ei ole see teenindus, mida soovime pakkuda.\n\nPalun saatke meile oma liikluskindlustuse poliisi number või varasema kirja kuupäev, et leiaksime teie küsimuse kiiresti üles. Teie pöördumise vaatab üle vanemspetsialist.\n\nLugupidamisega\nKlienditeeninduse meeskond\n"
+  }
+}

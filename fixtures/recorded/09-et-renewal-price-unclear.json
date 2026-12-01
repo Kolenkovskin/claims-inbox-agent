@@ -1,0 +1,25 @@
+{
+  "triage": {
+    "category": "renewal",
+    "language": "et",
+    "confidence": 0.62,
+    "summary": "Renewal offer ~30% higher than last year; customer asks why and may not renew (borderline complaint).",
+    "fields": {
+      "customer_name": "Tõnu Testimees",
+      "policy_number": "DEMO-HO-190045",
+      "insurance_type": "home",
+      "incident_date": null,
+      "incident_description": null,
+      "claimed_amount": null,
+      "currency": null,
+      "renewal_date": null
+    },
+    "missing_information": [],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "et",
+    "subject": "Re: Uus hind on liiga kõrge",
+    "body": "Tere, Tõnu!\n\nTäname tagasiside eest. Uurime kindlustusandjalt, miks poliisi DEMO-HO-190045 pikendamise hind tõusis, ja küsime samal ajal võrdluseks pakkumisi ka teistelt kindlustusandjatelt.\n\nSaadame teile selgituse ja võimalikud alternatiivid enne, kui peate pikendamise kohta otsuse tegema.\n\nLugupidamisega\nKlienditeeninduse meeskond\n"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "triage": {
+    "category": "claim",
+    "language": "en",
+    "confidence": 0.95,
+    "summary": "Home claim: water leak from the flat above on 2026-11-28 damaged the kitchen ceiling and a cabinet.",
+    "fields": {
+      "customer_name": "Sam Sample",
+      "policy_number": "DEMO-HO-220871",
+      "insurance_type": "home",
+      "incident_date": "2026-11-28",
+      "incident_description": "Burst pipe in the upstairs flat leaked through the kitchen ceiling, soaking plaster and a cabinet.",
+      "claimed_amount": null,
+      "currency": null,
+      "renewal_date": null
+    },
+    "missing_information": [
+      "photos of the damage",
+      "estimated repair cost or contractor quote",
+      "upstairs neighbour's contact details"
+    ],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "en",
+    "subject": "Re: Water damage in my kitchen",
+    "body": "Dear Sam,\n\nThank you for letting us know, and sorry to hear about the leak. We have registered the damage under your home policy DEMO-HO-220871 (event on 28.11.2026).\n\nPlease photograph the damage before any drying or repair work starts. The insurer will confirm whether an assessor needs to visit.\n\nTo prepare the claim, please send us:\n- photos of the ceiling and the cabinet;\n- a repair estimate or contractor quote when you have one;\n- the contact details of your upstairs neighbour.\n\nWe will forward the claim to the insurer and keep you updated.\n\nKind regards,\nCustomer Service Team\n"
+  }
+}

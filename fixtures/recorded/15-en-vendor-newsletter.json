@@ -1,0 +1,25 @@
+{
+  "triage": {
+    "category": "other",
+    "language": "en",
+    "confidence": 0.98,
+    "summary": "Vendor marketing newsletter; no customer request.",
+    "fields": {
+      "customer_name": null,
+      "policy_number": null,
+      "insurance_type": null,
+      "incident_date": null,
+      "incident_description": null,
+      "claimed_amount": null,
+      "currency": null,
+      "renewal_date": null
+    },
+    "missing_information": [],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "en",
+    "subject": "Re: December webinar: 5 trends in insurtech",
+    "body": "Hello,\n\nThank you for the information. Please remove this address from your mailing list.\n\nKind regards,\nCustomer Service Team\n"
+  }
+}

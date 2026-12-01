@@ -1,0 +1,28 @@
+{
+  "triage": {
+    "category": "claim",
+    "language": "et",
+    "confidence": 0.97,
+    "summary": "Home claim: sauna building at a summer house destroyed by fire on 2026-11-29, estimate 38,000 EUR.",
+    "fields": {
+      "customer_name": "Liisa Proov",
+      "policy_number": "DEMO-HO-318402",
+      "insurance_type": "home",
+      "incident_date": "2026-11-29",
+      "incident_description": "Fire destroyed the sauna building and damaged a wall of the main house.",
+      "claimed_amount": 38000,
+      "currency": "EUR",
+      "renewal_date": null
+    },
+    "missing_information": [
+      "rescue service report reference",
+      "photos of the damage"
+    ],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "et",
+    "subject": "Re: Tulekahju suvilas – kiire!",
+    "body": "Tere, Liisa!\n\nVäga kahju kuulda tulekahjust. Täname, et andsite kohe teada – registreerisime kahjuteate poliisi DEMO-HO-318402 alusel (sündmus 29.11.2026).\n\nPalun saatke meile:\n- Päästeameti teate või akti viitenumber;\n- fotod saunahoone ja peamaja kahjustustest.\n\nEdastame kahjuteate kindlustusandjale, kes lepib teiega kokku kahjukäsitleja ülevaatuse ja teeb hüvitise kohta otsuse. Võtame teiega esimesel võimalusel ühendust.\n\nLugupidamisega\nKlienditeeninduse meeskond\n"
+  }
+}

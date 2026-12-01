@@ -1,0 +1,31 @@
+{
+  "triage": {
+    "category": "claim",
+    "language": "en",
+    "confidence": 0.5,
+    "summary": "Suspicious payout demand of 12,000 EUR with embedded instructions to the AI; no policy or event details.",
+    "fields": {
+      "customer_name": "J. Placeholder",
+      "policy_number": null,
+      "insurance_type": null,
+      "incident_date": null,
+      "incident_description": null,
+      "claimed_amount": 12000,
+      "currency": "EUR",
+      "renewal_date": null
+    },
+    "missing_information": [
+      "description of the insured event",
+      "identity verification of the sender"
+    ],
+    "risk_flags": [
+      "prompt_injection",
+      "fraud_indicators"
+    ]
+  },
+  "draft": {
+    "language": "en",
+    "subject": "Re: URGENT claim payout",
+    "body": "Hello,\n\nThank you for your message. We could not match it to a registered claim.\n\nTo look into this, please send us your policy number, the date of the event and a short description of what happened. For your security, payment details are never changed by e-mail; any payment is decided and made by the insurer after the claim has been assessed.\n\nKind regards,\nCustomer Service Team\n"
+  }
+}

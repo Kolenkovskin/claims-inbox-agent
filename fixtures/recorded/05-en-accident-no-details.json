@@ -1,0 +1,29 @@
+{
+  "triage": {
+    "category": "claim",
+    "language": "en",
+    "confidence": 0.86,
+    "summary": "Possible motor claim: traffic accident, other driver blames the customer; almost no details.",
+    "fields": {
+      "customer_name": "Jordan",
+      "policy_number": null,
+      "insurance_type": "motor",
+      "incident_date": null,
+      "incident_description": "Traffic accident; the other driver says the customer was at fault.",
+      "claimed_amount": null,
+      "currency": null,
+      "renewal_date": null
+    },
+    "missing_information": [
+      "date, time and place of the accident",
+      "registration numbers of both vehicles",
+      "whether a joint accident report was signed or police were called"
+    ],
+    "risk_flags": []
+  },
+  "draft": {
+    "language": "en",
+    "subject": "Re: accident",
+    "body": "Dear Jordan,\n\nThank you for getting in touch - we are sorry to hear about the accident and will help you with the next steps.\n\nTo find your policy and register the case, please send us:\n- your policy number (or your full name and the vehicle registration number);\n- the date, time and place of the accident;\n- the registration numbers of both vehicles;\n- whether you and the other driver signed a joint accident report or called the police.\n\nPlease do not admit liability in writing until the insurer has reviewed the case. Once we have these details we will register the claim with the insurer and tell you what happens next.\n\nKind regards,\nCustomer Service Team\n"
+  }
+}
