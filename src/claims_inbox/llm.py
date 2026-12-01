@@ -81,11 +81,18 @@ class ReplayLLM:
 class AnthropicLLM:
     """Live mode. Costs money: only constructed when CLAIMS_LLM_MODE=live."""
 
-    def __init__(self, model: str = MODEL, effort: str = "medium", record_dir: Path | None = None):
+    def __init__(
+        self,
+        model: str = MODEL,
+        effort: str = "medium",
+        record_dir: Path | None = None,
+        client=None,
+    ):
         import anthropic  # imported lazily so offline mode never needs credentials
 
         self._anthropic = anthropic
-        self.client = anthropic.Anthropic()  # credentials from the environment only
+        # Credentials come from the environment only; `client` is for tests.
+        self.client = client or anthropic.Anthropic()
         self.model = model
         self.effort = effort
         self.record_dir = record_dir
