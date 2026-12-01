@@ -69,3 +69,32 @@ class _NoNetworkLive:
         raise AssertionError("eval must not call the paid API without --allow-live")
 
     draft = triage
+
+
+class _PricedLive:
+    """Replay outputs, but reported as live calls with fixed usage: 0.60 USD per call."""
+
+    def triage(self, msg):
+        from claims_inbox.models import LLMCall, Usage
+
+        triage, _ = LLM.triage(msg)
+        usage = Usage(input_tokens=100_000, output_tokens=10_000)
+        return triage, LLMCall(model="claude-opus-5-5", mode="live", usage=usage, latency_ms=5)
+
+
+def test_eval_budget_ceiling_stops_before_crossing_it():
+    r = run_eval(INBOX, _PricedLive(), POLICY, EXPECTED, max_usd=2.0)
+    u = r["usage"]
+    assert u["budget_stopped"] is True
+    assert u["model_calls"] == 2 and u["cost_usd"] == 1.2 <= 2.0
+    assert u["input_tokens"] == 200_000 and u["output_tokens"] == 20_000
+
+
+def test_live_eval_requires_a_cost_ceiling(tmp_path, monkeypatch, capsys):
+    from claims_inbox import llm as llm_mod
+
+    monkeypatch.setenv("CLAIMS_LLM_MODE", "live")
+    monkeypatch.setattr(llm_mod, "AnthropicLLM", _NoNetworkLive)
+    monkeypatch.setattr("claims_inbox.cli.AnthropicLLM", _NoNetworkLive)
+    assert main(["--root", str(ROOT), "--var", str(tmp_path / "var"), "eval", "--allow-live"]) == 2
+    assert "--max-usd" in capsys.readouterr().err

@@ -314,11 +314,14 @@ escalation recall to 80% and names the missed case. Measuring the model
 itself needs a live run:
 
 ```bash
-CLAIMS_LLM_MODE=live claims-inbox eval --allow-live
+CLAIMS_LLM_MODE=live claims-inbox eval --allow-live --max-usd 2 --out eval/live.json
 ```
 
-That run costs about $1 for the 16 samples. It is not part of the tests or CI
-and is never started without `--allow-live`.
+That run costs about $1 for the 16 samples. It is not part of the tests or CI.
+It needs both `--allow-live` and a cost ceiling (`--max-usd`). The eval adds
+up real token usage after every call and stops before the next call could
+cross the ceiling. It reports input and output tokens and the cost in dollars.
+A rejected API key stops the run at the first call instead of failing all 16.
 
 ## Live mode (real Claude API)
 

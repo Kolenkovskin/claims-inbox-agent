@@ -31,6 +31,10 @@ class AgentError(RuntimeError):
     """The model step failed; the case goes to manual handling (fail closed)."""
 
 
+class LLMConfigError(RuntimeError):
+    """Credentials or permissions are wrong: stop the whole run instead of failing every case."""
+
+
 class LLM(Protocol):
     def triage(self, msg: InboxMessage) -> tuple[TriageResult, LLMCall]: ...
 
@@ -112,6 +116,8 @@ class AnthropicLLM:
                 betas=["server-side-fallback-2026-07-01"],
                 fallbacks="default",
             )
+        except (self._anthropic.AuthenticationError, self._anthropic.PermissionDeniedError) as exc:
+            raise LLMConfigError(f"Claude API rejected the credentials ({exc.status_code}); stopping") from exc
         except self._anthropic.APIError as exc:
             raise AgentError(f"Claude API error: {exc}") from exc
         latency = int((time.monotonic() - started) * 1000)

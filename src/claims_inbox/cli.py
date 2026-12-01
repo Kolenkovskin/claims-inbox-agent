@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .desk import ClaimsDesk, DecisionRefused
 from .evaluate import format_report, load_expected, run_eval
-from .llm import AnthropicLLM
+from .llm import AnthropicLLM, LLMConfigError
 from .models import Status
 from .outbox import SendBlocked
 from .stats import compute
@@ -175,7 +175,13 @@ def cmd_eval(desk, args):
         print("refused: CLAIMS_LLM_MODE=live would call the paid API; add --allow-live to confirm", file=sys.stderr)
         return 2
     expected = load_expected(_root(args) / "samples" / "expected.json")
-    report = run_eval(desk.inbox, desk.llm, desk.policy, expected)
+    if live and args.max_usd is None:
+        print("refused: a live eval needs --max-usd (cost ceiling)", file=sys.stderr)
+        return 2
+    report = run_eval(desk.inbox, desk.llm, desk.policy, expected, max_usd=args.max_usd)
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, ensure_ascii=False) if args.json
           else format_report(report, "live" if live else "replay"))
     if args.fail_under is not None:
@@ -240,6 +246,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--json", action="store_true")
     s.add_argument("--fail-under", type=float, help="exit 1 if route accuracy is lower, or any escalation is missed")
     s.add_argument("--allow-live", action="store_true", help="permit a paid run when CLAIMS_LLM_MODE=live")
+    s.add_argument("--max-usd", type=float, help="cost ceiling for a live run; stops before crossing it")
+    s.add_argument("--out", help="also write the JSON report to this file")
     s.set_defaults(fn=cmd_eval)
     sub.add_parser("reset", help="delete runtime state (cases, audit, outbox)").set_defaults(fn=cmd_reset)
     return p
@@ -261,6 +269,9 @@ def main(argv: list[str] | None = None) -> int:
     except KeyError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
+    except LLMConfigError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 3
     return 0
 
 

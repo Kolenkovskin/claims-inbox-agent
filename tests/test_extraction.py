@@ -128,3 +128,18 @@ def test_live_adapter_refusal_becomes_agent_error():
     llm = AnthropicLLM(client=_fake_client([], _stored_triage("01-et-motor-claim"), stop_reason="refusal"))
     with pytest.raises(AgentError, match="refusal"):
         llm.triage(INBOX.get("01-et-motor-claim"))
+
+
+def test_live_adapter_bad_key_stops_the_run():
+    from claims_inbox.llm import LLMConfigError
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        return httpx2.Response(
+            401, json={"type": "error", "error": {"type": "authentication_error", "message": "invalid x-api-key"}}
+        )
+
+    client = anthropic.Anthropic(
+        api_key="test-key-not-real", http_client=httpx2.Client(transport=httpx2.MockTransport(handler)), max_retries=0
+    )
+    with pytest.raises(LLMConfigError):
+        AnthropicLLM(client=client).triage(INBOX.get("01-et-motor-claim"))
