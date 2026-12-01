@@ -31,7 +31,7 @@ def _print_case(desk: ClaimsDesk, case_id: str) -> None:
     msg = desk.inbox.get(case_id)
     print(f"== {case_id}  [{case.status.value if case else 'new'}]")
     print(f"From: {msg.sender}\nSubject: {msg.subject}\n")
-    print(textwrap.indent(msg.body, "  > "))
+    print(textwrap.indent(msg.body, "  > ", lambda line: True))
     if not case or not case.triage:
         return
     t = case.triage
