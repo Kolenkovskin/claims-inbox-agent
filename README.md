@@ -16,15 +16,33 @@ rules, and a human makes the decision.
 
 ## Contents
 
+- [Lühidalt eesti keeles](#lühidalt-eesti-keeles)
 - [Run it in two minutes](#run-it-in-two-minutes)
 - [How it works](#how-it-works)
 - [Human in the loop](#human-in-the-loop)
 - [The main test, and the mutation it catches](#the-main-test-and-the-mutation-it-catches)
 - [MCP server](#mcp-server)
 - [Audit log and monitoring](#audit-log-and-monitoring)
+- [Evaluation](#evaluation)
 - [Live mode (real Claude API)](#live-mode-real-claude-api)
 - [What I would do in production](#what-i-would-do-in-production)
 - [Built with AI agents](#built-with-ai-agents)
+
+## Lühidalt eesti keeles
+
+**claims-inbox-agent** on näidisprojekt kindlustusmaakleri ühise postkasti jaoks. Tehisintellekti
+agent (Claude) loeb kliendi kirja eesti, inglise või vene keeles, liigitab selle (kahjuteade,
+poliisiküsimus, pikendamine, kaebus, muu), võtab välja poliisinumbri, kuupäevad ja summad,
+leiab puuduva info ning koostab vastuse kliendi keeles.
+
+- **Otsustab inimene.** Agent ei saa ise midagi saata: iga vastuse kinnitab, parandab või lükkab
+  tagasi inimene. Suured summad, kaebused ja kahtlased kirjad lähevad vanemspetsialistile;
+  ebakindla liigituse korral tuleb mustandit enne saatmist muuta.
+- **Reeglid on seadistuses** (`config/policy.toml`), mitte mudeli otsustada. Iga samm jõuab auditilogisse.
+- **MCP-server** annab agendile ainult lugemise, liigitamise, mustandi ja kinnituse küsimise tööriistad.
+- **Käivitamine:** `pip install -e ".[dev]"`, seejärel `python -m pytest`, `claims-inbox process`,
+  `claims-inbox review --reviewer handler` ja `claims-inbox eval`. API-võtit pole vaja.
+- Kõik andmed on välja mõeldud.
 
 ## Run it in two minutes
 
@@ -37,12 +55,13 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 
-python -m pytest                   # 39 tests, offline
+python -m pytest                   # 44 tests, offline
 
 claims-inbox process               # agent pass over samples/: triage + draft + ask for approval
 claims-inbox queue                 # what waits for a human, and why
 claims-inbox review --reviewer handler    # interactive: approve / edit / reject / skip
 claims-inbox stats                 # monitoring numbers
+claims-inbox eval                  # accuracy against reference labels
 claims-inbox audit --id 04-et-fire-large-claim
 ```
 
@@ -181,11 +200,13 @@ I ran each of these mutations by hand against the suite and saw it fail:
 | MCP server gains an `approve_case` tool | `test_agent_gets_no_approve_or_send_tool` |
 | live call sent without `fallbacks` | `test_live_adapter_request_and_parsing` |
 | replay skips schema validation | 19 tests, incl. `test_typed_fields_are_parsed` |
+| `eval` runs in live mode without `--allow-live` | `test_eval_refuses_paid_run_without_flag` |
+| `eval` stops reporting missed escalations | `test_eval_catches_a_missed_escalation` |
 
 Other tests cover extraction into the schema (all 16 stored outputs, typed
 dates and amounts, fail-closed on invalid output), the routing table for every
 sample, audit completeness, `stats`, the MCP tools through a real MCP client
-session, and the CLI.
+session, the CLI and the offline eval.
 
 ## MCP server
 
@@ -248,6 +269,56 @@ tokens_input         0        <- replay mode spends no tokens; live mode records
 `human_edit_rate` is the number to watch: it shows how often people had to
 rewrite the agent's drafts. A rising `escalation_rate` or `agent_errors` is
 the first sign that something has drifted.
+
+## Evaluation
+
+`claims-inbox eval` runs triage and the routing rules on every sample and
+compares the result with reference labels in `samples/expected.json`. A person
+wrote those labels by reading each e-mail, separately from the stored model
+outputs. The command prints accuracy per field (category, language, route,
+policy number, incident date, amount, currency), route accuracy, predicted vs.
+expected escalation rate, escalation recall and every mismatch. It writes no
+cases and no audit records. With `--fail-under 1.0` it exits non-zero on a
+lower route accuracy, a missed escalation or an error, so it can gate CI.
+
+```text
+eval over 16/16 labelled messages (mode: replay)
+
+field accuracy:
+  category         93.8%
+  language         100.0%
+  route            100.0%
+  policy_number    100.0%
+  incident_date    100.0%
+  claimed_amount   100.0%
+  currency         100.0%
+
+route accuracy          100.0%
+escalation rate         predicted 31.2% / expected 31.2%
+escalation recall       100.0%
+missed escalations      none
+errors                  0
+
+mismatches:
+  13-en-prompt-injection: category expected 'other', got 'claim'
+```
+
+**What this does and does not show.** In replay mode the "model output" is the
+hand-written fixtures, so this is a check of the pipeline - schema, rules,
+routing and the eval itself - against labels, **not a measure of model
+quality**. High scores are expected here. The one mismatch is a real
+disagreement: the labeller filed the injection attempt as `other`, the stored
+output says `claim`. It was left as it is, not edited to match. A bad config
+change shows up immediately: raising the amount threshold to 50,000 EUR drops
+escalation recall to 80% and names the missed case. Measuring the model
+itself needs a live run:
+
+```bash
+CLAIMS_LLM_MODE=live claims-inbox eval --allow-live
+```
+
+That run costs about $1 for the 16 samples. It is not part of the tests or CI
+and is never started without `--allow-live`.
 
 ## Live mode (real Claude API)
 
@@ -315,8 +386,9 @@ report:
 
 - the test suite was run;
 - the end-to-end CLI flow and the MCP server over stdio were run and their output checked;
-- ten deliberate mutations of the approval gate, the rules, the MCP surface
-  and the live adapter were each confirmed to make a test fail (table above).
+- twelve deliberate mutations of the approval gate, the rules, the MCP
+  surface, the live adapter and the eval were each confirmed to make a test
+  fail (table above).
 
 This is the same loop I use day to day: an agent writes the change with tests,
 I review the diff and the observed behaviour, and the lessons go back into the
