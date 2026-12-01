@@ -10,6 +10,8 @@ import textwrap
 from pathlib import Path
 
 from .desk import ClaimsDesk, DecisionRefused
+from .evaluate import format_report, load_expected, run_eval
+from .llm import AnthropicLLM
 from .models import Status
 from .outbox import SendBlocked
 from .stats import compute
@@ -167,6 +169,22 @@ def cmd_stats(desk, args):
         print(f"{key:<{width}}  {value if value is not None else '-'}")
 
 
+def cmd_eval(desk, args):
+    live = isinstance(desk.llm, AnthropicLLM)
+    if live and not args.allow_live:
+        print("refused: CLAIMS_LLM_MODE=live would call the paid API; add --allow-live to confirm", file=sys.stderr)
+        return 2
+    expected = load_expected(_root(args) / "samples" / "expected.json")
+    report = run_eval(desk.inbox, desk.llm, desk.policy, expected)
+    print(json.dumps(report, indent=2, ensure_ascii=False) if args.json
+          else format_report(report, "live" if live else "replay"))
+    if args.fail_under is not None:
+        acc = report["route_accuracy"] or 0.0
+        if acc < args.fail_under or report["missed_escalations"] or report["errors"]:
+            return 1
+    return 0
+
+
 def cmd_reset(desk, args):
     var = desk.audit.path.parent
     desk.store.close()
@@ -218,6 +236,11 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("stats", help="monitoring numbers")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_stats)
+    s = sub.add_parser("eval", help="compare triage + routing with samples/expected.json")
+    s.add_argument("--json", action="store_true")
+    s.add_argument("--fail-under", type=float, help="exit 1 if route accuracy is lower, or any escalation is missed")
+    s.add_argument("--allow-live", action="store_true", help="permit a paid run when CLAIMS_LLM_MODE=live")
+    s.set_defaults(fn=cmd_eval)
     sub.add_parser("reset", help="delete runtime state (cases, audit, outbox)").set_defaults(fn=cmd_reset)
     return p
 
@@ -229,7 +252,9 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     desk = _desk(args)
     try:
-        args.fn(desk, args)
+        rc = args.fn(desk, args)
+        if rc:
+            return rc
     except (DecisionRefused, SendBlocked) as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return 2

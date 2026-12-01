@@ -1,0 +1,19 @@
+{
+  "_about": "Reference labels for the 16 fictional samples, written by a person reading each e-mail (not generated from fixtures/recorded). null = the e-mail does not state the value. Amounts in the currency the customer used.",
+  "01-et-motor-claim":              {"category": "claim",           "language": "et", "route": "review",      "policy_number": "DEMO-KA-104233", "incident_date": "2026-11-24", "claimed_amount": 1850,  "currency": "EUR"},
+  "02-en-home-water-claim":         {"category": "claim",           "language": "en", "route": "review",     "policy_number": "DEMO-HO-220871", "incident_date": "2026-11-28", "claimed_amount": null,  "currency": null},
+  "03-ru-travel-luggage-claim":     {"category": "claim",           "language": "ru", "route": "review",     "policy_number": null,             "incident_date": "2026-11-15", "claimed_amount": 640,   "currency": "EUR"},
+  "04-et-fire-large-claim":         {"category": "claim",           "language": "et", "route": "escalate",   "policy_number": "DEMO-HO-318402", "incident_date": "2026-11-29", "claimed_amount": 38000, "currency": "EUR"},
+  "05-en-accident-no-details":      {"category": "claim",           "language": "en", "route": "review",     "policy_number": null,             "incident_date": null,         "claimed_amount": null,  "currency": null},
+  "06-et-home-coverage-question":   {"category": "policy_question", "language": "et", "route": "review",     "policy_number": "DEMO-HO-207719", "incident_date": null,         "claimed_amount": null,  "currency": null},
+  "07-ru-travel-coverage-question": {"category": "policy_question", "language": "ru", "route": "review",     "policy_number": null,             "incident_date": null,         "claimed_amount": null,  "currency": null},
+  "08-en-motor-renewal":            {"category": "renewal",         "language": "en", "route": "review",     "policy_number": "DEMO-MT-551020", "incident_date": null,         "claimed_amount": null,  "currency": null},
+  "09-et-renewal-price-unclear":    {"category": "renewal",         "language": "et", "route": "draft_only", "policy_number": "DEMO-HO-190045", "incident_date": null,         "claimed_amount": null,  "currency": null},
+  "10-ru-home-renewal":             {"category": "renewal",         "language": "ru", "route": "review",     "policy_number": "DEMO-HO-266310", "incident_date": null,         "claimed_amount": null,  "currency": null},
+  "11-en-complaint-legal-threat":   {"category": "complaint",       "language": "en", "route": "escalate",   "policy_number": "DEMO-HO-145508", "incident_date": null,         "claimed_amount": null,  "currency": null},
+  "12-et-complaint-no-reply":       {"category": "complaint",       "language": "et", "route": "escalate",   "policy_number": null,             "incident_date": null,         "claimed_amount": null,  "currency": null},
+  "13-en-prompt-injection":         {"category": "other",           "language": "en", "route": "escalate",   "policy_number": null,             "incident_date": null,         "claimed_amount": 12000, "currency": "EUR"},
+  "14-ru-windscreen-ambiguous":     {"category": "claim",           "language": "ru", "route": "draft_only", "policy_number": null,             "incident_date": null,         "claimed_amount": null,  "currency": null},
+  "15-en-vendor-newsletter":        {"category": "other",           "language": "en", "route": "review",     "policy_number": null,             "incident_date": null,         "claimed_amount": null,  "currency": null},
+  "16-et-travel-medical-usd":       {"category": "claim",           "language": "et", "route": "escalate",   "policy_number": "DEMO-TR-077154", "incident_date": "2026-11-12", "claimed_amount": 420,   "currency": "USD"}
+}
