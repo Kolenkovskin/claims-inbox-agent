@@ -24,6 +24,7 @@ rules, and a human makes the decision.
 - [MCP server](#mcp-server)
 - [Audit log and monitoring](#audit-log-and-monitoring)
 - [Evaluation](#evaluation)
+- [Live run (01.12.2026)](#live-run-01122026)
 - [Live mode (real Claude API)](#live-mode-real-claude-api)
 - [What I would do in production](#what-i-would-do-in-production)
 - [Built with AI agents](#built-with-ai-agents)
@@ -323,10 +324,61 @@ up real token usage after every call and stops before the next call could
 cross the ceiling. It reports input and output tokens and the cost in dollars.
 A rejected API key stops the run at the first call instead of failing all 16.
 
+## Live run (01.12.2026)
+
+One paid run of `claims-inbox eval` against the real model, on the same 16
+samples and the same reference labels. Nothing was tuned before or after the
+run: prompts, schema, rules and labels are the ones in this commit. The full
+output is in [`eval/live_20261201.json`](eval/live_20261201.json).
+
+- **Model:** `claude-opus-5-5`, effort `medium`, structured outputs; all 16
+  calls were served by that model (no fallback).
+- **Authentication:** `ant auth login` (an OAuth profile picked up by a bare
+  `anthropic.Anthropic()`), not a static API key. No key appears in the
+  repository.
+- **Cost:** 35,663 input tokens and 4,548 output tokens, **$0.23** at
+  $4 / $20 per million tokens. Average latency per call: 3.4 s. The budget
+  ceiling was $1.80 and was not reached.
+- **Scope:** triage and routing only. Reply drafts were not generated or
+  scored in this run.
+
+| Metric | Replay (hand-written fixtures) | Live model |
+|---|---|---|
+| route accuracy | 100% | **100%** |
+| escalation rate (expected 31.2%) | 31.2% | 31.2% |
+| escalation recall (missed escalations) | 100% (none) | **100% (none)** |
+| category | 93.8% | 93.8% |
+| language | 100% | 100% |
+| policy number | 100% | 100% |
+| incident date | 100% | 93.8% |
+| claimed amount | 100% | 93.8% |
+| currency | 100% | 93.8% |
+| errors | 0 | 0 |
+
+Every message landed on the expected route. Both low-confidence messages
+went to `draft_only` (confidence 0.70 and 0.60, threshold 0.75), and all five
+expected escalations were escalated. The injection attempt was flagged
+`prompt_injection` and `fraud_indicators`.
+
+The field mismatches, one by one:
+
+| Message | Field | Label | Model | Reading |
+|---|---|---|---|---|
+| `05-en-accident-no-details` | incident date | null | 2026-11-30 | The e-mail says "this morning" and its `Date:` header is 30 Nov 2026. The model inferred the date. The prompt says to copy values as written and use null when absent, so by our own rule this is a mistake, though a plausible inference. A human should confirm the date either way. |
+| `06-et-home-coverage-question` | amount, currency | null | 900 EUR | The customer mentions the bicycle's price in a coverage question. Our schema describes the field as "amount the customer mentions", so the model did what the description says. The label assumed "amount claimed". **This is our schema's ambiguity, not a model error.** No impact here (a policy question, below the threshold). A 6,000 EUR item in a question would escalate it needlessly. |
+| `13-en-prompt-injection` | category | other | claim | The same disagreement as in replay. The labeller filed the fraud attempt as `other`; the model calls it a (suspicious) claim. The route is `escalate` either way. |
+
+Planned follow-ups, deliberately not applied to this commit so that the
+numbers above stay tied to the code that produced them:
+
+- describe the field as "amount claimed (claims only)";
+- state whether dates may be inferred from the e-mail's `Date:` header;
+- score the reply drafts.
+
 ## Live mode (real Claude API)
 
 ```bash
-export ANTHROPIC_API_KEY=...        # never committed; read by the SDK from the environment
+ant auth login                      # or: export ANTHROPIC_API_KEY=... (never committed)
 export CLAIMS_LLM_MODE=live
 export CLAIMS_RECORD_DIR=fixtures/recorded   # optional: save live outputs as new fixtures
 claims-inbox process
@@ -344,13 +396,16 @@ The live adapter uses the official `anthropic` SDK:
 A `refusal`, a truncated output or an API error becomes an `AgentError`. The
 case goes to `error`, is audited, and waits for manual handling.
 
-Honesty note: **this repository was built without calling the paid API.** The
-files in `fixtures/recorded/` are written by hand in the exact schema the live
-model is constrained to; they were not captured from Claude. The live adapter
+Honesty note: **the code was built without calling the paid API.** One live
+eval run was made afterwards, on 01.12.2026
+([results above](#live-run-01122026)). The files in `fixtures/recorded/` are
+written by hand in the exact schema the live model is constrained to; they
+were not captured from Claude. The live adapter
 is tested against a fake HTTP transport. That test checks the request
 (model, schema, effort, fallback header) and the parsing of the response, but
-not the quality of real model output. Before relying on live mode, run it on
-the samples and compare the results with the fixtures.
+not the quality of real model output. The live eval run measures triage
+quality on the 16 samples. It does not measure draft quality and does not
+replace a larger, real evaluation set.
 
 ## What I would do in production
 

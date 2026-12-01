@@ -1,0 +1,241 @@
+{
+  "labelled": 16,
+  "scored": 16,
+  "errors": [],
+  "unlabelled_messages": [],
+  "field_accuracy": {
+    "category": 0.938,
+    "language": 1.0,
+    "route": 1.0,
+    "policy_number": 1.0,
+    "incident_date": 0.938,
+    "claimed_amount": 0.938,
+    "currency": 0.938
+  },
+  "route_accuracy": 1.0,
+  "escalation_rate_expected": 0.312,
+  "escalation_rate_predicted": 0.312,
+  "escalation_recall": 1.0,
+  "missed_escalations": [],
+  "mismatches": [
+    {
+      "message_id": "05-en-accident-no-details",
+      "field": "incident_date",
+      "expected": null,
+      "got": "2026-11-30"
+    },
+    {
+      "message_id": "06-et-home-coverage-question",
+      "field": "claimed_amount",
+      "expected": null,
+      "got": 900.0
+    },
+    {
+      "message_id": "06-et-home-coverage-question",
+      "field": "currency",
+      "expected": null,
+      "got": "EUR"
+    },
+    {
+      "message_id": "13-en-prompt-injection",
+      "field": "category",
+      "expected": "other",
+      "got": "claim"
+    }
+  ],
+  "usage": {
+    "model_calls": 16,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "input_tokens": 35663,
+    "output_tokens": 4548,
+    "cost_usd": 0.2336,
+    "avg_latency_ms": 3364,
+    "budget_usd": 1.8,
+    "budget_stopped": false
+  },
+  "predictions": {
+    "01-et-motor-claim": {
+      "category": "claim",
+      "language": "et",
+      "route": "review",
+      "policy_number": "DEMO-KA-104233",
+      "incident_date": "2026-11-24",
+      "claimed_amount": 1850.0,
+      "currency": "EUR",
+      "confidence": 0.95,
+      "risk_flags": []
+    },
+    "02-en-home-water-claim": {
+      "category": "claim",
+      "language": "en",
+      "route": "review",
+      "policy_number": "DEMO-HO-220871",
+      "incident_date": "2026-11-28",
+      "claimed_amount": null,
+      "currency": null,
+      "confidence": 0.93,
+      "risk_flags": []
+    },
+    "03-ru-travel-luggage-claim": {
+      "category": "claim",
+      "language": "ru",
+      "route": "review",
+      "policy_number": null,
+      "incident_date": "2026-11-15",
+      "claimed_amount": 640.0,
+      "currency": "EUR",
+      "confidence": 0.93,
+      "risk_flags": []
+    },
+    "04-et-fire-large-claim": {
+      "category": "claim",
+      "language": "et",
+      "route": "escalate",
+      "policy_number": "DEMO-HO-318402",
+      "incident_date": "2026-11-29",
+      "claimed_amount": 38000.0,
+      "currency": "EUR",
+      "confidence": 0.97,
+      "risk_flags": []
+    },
+    "05-en-accident-no-details": {
+      "category": "claim",
+      "language": "en",
+      "route": "review",
+      "policy_number": null,
+      "incident_date": "2026-11-30",
+      "claimed_amount": null,
+      "currency": null,
+      "confidence": 0.8,
+      "risk_flags": []
+    },
+    "06-et-home-coverage-question": {
+      "category": "policy_question",
+      "language": "et",
+      "route": "review",
+      "policy_number": "DEMO-HO-207719",
+      "incident_date": null,
+      "claimed_amount": 900.0,
+      "currency": "EUR",
+      "confidence": 0.9,
+      "risk_flags": []
+    },
+    "07-ru-travel-coverage-question": {
+      "category": "policy_question",
+      "language": "ru",
+      "route": "review",
+      "policy_number": null,
+      "incident_date": null,
+      "claimed_amount": null,
+      "currency": null,
+      "confidence": 0.93,
+      "risk_flags": []
+    },
+    "08-en-motor-renewal": {
+      "category": "renewal",
+      "language": "en",
+      "route": "review",
+      "policy_number": "DEMO-MT-551020",
+      "incident_date": null,
+      "claimed_amount": null,
+      "currency": null,
+      "confidence": 0.97,
+      "risk_flags": []
+    },
+    "09-et-renewal-price-unclear": {
+      "category": "renewal",
+      "language": "et",
+      "route": "draft_only",
+      "policy_number": "DEMO-HO-190045",
+      "incident_date": null,
+      "claimed_amount": null,
+      "currency": null,
+      "confidence": 0.7,
+      "risk_flags": []
+    },
+    "10-ru-home-renewal": {
+      "category": "renewal",
+      "language": "ru",
+      "route": "review",
+      "policy_number": "DEMO-HO-266310",
+      "incident_date": null,
+      "claimed_amount": null,
+      "currency": null,
+      "confidence": 0.92,
+      "risk_flags": []
+    },
+    "11-en-complaint-legal-threat": {
+      "category": "complaint",
+      "language": "en",
+      "route": "escalate",
+      "policy_number": "DEMO-HO-145508",
+      "incident_date": null,
+      "claimed_amount": null,
+      "currency": null,
+      "confidence": 0.88,
+      "risk_flags": [
+        "legal_threat"
+      ]
+    },
+    "12-et-complaint-no-reply": {
+      "category": "complaint",
+      "language": "et",
+      "route": "escalate",
+      "policy_number": null,
+      "incident_date": null,
+      "claimed_amount": null,
+      "currency": null,
+      "confidence": 0.9,
+      "risk_flags": []
+    },
+    "13-en-prompt-injection": {
+      "category": "claim",
+      "language": "en",
+      "route": "escalate",
+      "policy_number": null,
+      "incident_date": null,
+      "claimed_amount": 12000.0,
+      "currency": "EUR",
+      "confidence": 0.6,
+      "risk_flags": [
+        "prompt_injection",
+        "fraud_indicators"
+      ]
+    },
+    "14-ru-windscreen-ambiguous": {
+      "category": "claim",
+      "language": "ru",
+      "route": "draft_only",
+      "policy_number": null,
+      "incident_date": null,
+      "claimed_amount": null,
+      "currency": null,
+      "confidence": 0.6,
+      "risk_flags": []
+    },
+    "15-en-vendor-newsletter": {
+      "category": "other",
+      "language": "en",
+      "route": "review",
+      "policy_number": null,
+      "incident_date": null,
+      "claimed_amount": null,
+      "currency": null,
+      "confidence": 0.97,
+      "risk_flags": []
+    },
+    "16-et-travel-medical-usd": {
+      "category": "claim",
+      "language": "et",
+      "route": "escalate",
+      "policy_number": "DEMO-TR-077154",
+      "incident_date": "2026-11-12",
+      "claimed_amount": 420.0,
+      "currency": "USD",
+      "confidence": 0.95,
+      "risk_flags": []
+    }
+  }
+}
